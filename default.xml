@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Local manifest for the Arduino UNO Q (QRB2210/QCM2290 bengal) AOSP device tree.
+
+  Use with an AOSP platform checkout:
+    repo init -u https://android.googlesource.com/platform/manifest -b android-17.0.0_r1
+    mkdir -p .repo/local_manifests
+    cp default.xml .repo/local_manifests/
+    repo sync
+
+  This adds the device tree project and, nested inside it, the prebuilt
+  Mesa libs. device-arduino-unoq itself does NOT track anything under
+  mesa/, so there's no path conflict between the two projects. The
+  kernel is a separate repo workspace; see the top-level README.md for
+  those instructions.
+-->
+<manifest>
+  <remote name="github" fetch="https://github.com/ramdisk-labs/" />
+
+  <project name="device-arduino-unoq" path="device/qualcomm/unoq" remote="github" revision="refs/heads/main" />
+  <project name="unoq-mesa" path="device/qualcomm/unoq/mesa" remote="github" revision="refs/heads/main" />
+</manifest>
