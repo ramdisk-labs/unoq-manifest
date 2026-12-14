@@ -44,8 +44,34 @@ repo sync -j4 2>&1 | tee repo-sync.log
 mkdir -p device/qualcomm/unoq/kernel
 cp ../kernel/kernel-artifacts/*.ko device/qualcomm/unoq/kernel/
 cp ../kernel/kernel-artifacts/Image device/qualcomm/unoq/kernel/Image
+cp ../kernel/kernel-artifacts/*.dtb device/qualcomm/unoq/kernel/
 
 source build/envsetup.sh
 lunch aosp_unoq-trunk_staging-userdebug
-m bootimage vendorimage systemimage vendor_dlkmimage -j$(nproc) 2>&1 | tee build.log
+m bootimage vendorimage systemimage vendor_dlkmimage superimage -j$(nproc) 2>&1 | tee build.log
 ```
+
+## 3. Flash the build
+
+`repo sync` copies `flash.sh` to the AOSP root (the flash kit is in `device/qualcomm/unoq/flash`).
+Put the board in EDL mode and run it from the AOSP root:
+
+1. Remove **all** power from the board, short the **JCTL** jumper pins and keep them shorted.
+2. Connect **only** the USB-C cable to this PC (`lsusb | grep 05c6:9008` must show the board).
+3. Stop anything that grabs the board's USB port: `sudo systemctl stop ModemManager`, serial terminals.
+
+```
+sudo apt install -y python3 dosfstools mtools kmod usbutils   # once
+sudo ./flash.sh                 # ~10 min; --no-verify skips the read-back (~5 min)
+```
+
+It makes `efi.img` (systemd-boot, kernel, initrd with all modules, DTB) and `super.img` from
+`out/target/product/unoq`, then writes the boot firmware, partition table, `efi` and `super`, wipes
+`metadata`/`userdata` and reads everything back. It works whatever is on the board (Arduino Debian,
+Yocto, an older Android, blank) and keeps the board's calibration data (`persist`, `devinfo`).
+
+Then unplug USB, **remove the JCTL jumper**, connect the HDMI hub (with its power supply), monitor and
+mouse, and power on. The first boot takes 3-4 minutes.
+
+No build? The prebuilt flash package is on the
+[Releases](https://github.com/ramdisk-labs/unoq-manifest/releases) page.

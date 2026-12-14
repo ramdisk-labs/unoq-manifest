@@ -9,7 +9,8 @@
     repo sync
 
   This adds the device tree project and, nested inside it, the prebuilt
-  Mesa libs. device-arduino-unoq itself does NOT track anything under
+  Mesa libs. repo sync also copies flash.sh (device/qualcomm/unoq/flash)
+  to the AOSP root. device-arduino-unoq itself does NOT track anything under
   mesa/, so there's no path conflict between the two projects. The
   kernel is a separate repo workspace; see the top-level README.md for
   those instructions.
@@ -17,6 +18,9 @@
 <manifest>
   <remote name="github" fetch="https://github.com/ramdisk-labs/" />
 
-  <project name="device-arduino-unoq" path="device/qualcomm/unoq" remote="github" revision="refs/heads/main" />
+  <project name="device-arduino-unoq" path="device/qualcomm/unoq" remote="github" revision="refs/heads/main">
+    <!-- flash kit: sudo ./flash.sh in the AOSP root after the build -->
+    <copyfile src="flash/flash.sh" dest="flash.sh" />
+  </project>
   <project name="unoq-mesa" path="device/qualcomm/unoq/mesa" remote="github" revision="refs/heads/main" />
 </manifest>
