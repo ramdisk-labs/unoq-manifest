@@ -22,7 +22,7 @@ mkdir kernel && cd kernel
 repo init -u https://android.googlesource.com/kernel/manifest -b common-android17-6.18 --depth=1
 repo sync -j4 2>&1 | tee repo-sync.log
 cd common
-git remote add unoq https://github.com/ramdisk-labs/unoq-kernel.git
+git remote add unoq https://github.com/ramesh-miriyala/unoq-kernel.git
 git fetch unoq
 git checkout unoq/main
 cd ..

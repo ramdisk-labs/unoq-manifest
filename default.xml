@@ -17,8 +17,9 @@
 -->
 <manifest>
   <remote name="github" fetch="https://github.com/ramdisk-labs/" />
+  <remote name="github-personal" fetch="https://github.com/ramesh-miriyala/" />
 
-  <project name="device-arduino-unoq" path="device/qualcomm/unoq" remote="github" revision="refs/heads/main">
+  <project name="device-arduino-unoq" path="device/qualcomm/unoq" remote="github-personal" revision="refs/heads/main">
     <!-- flash kit: sudo ./flash.sh in the AOSP root after the build -->
     <copyfile src="flash/flash.sh" dest="flash.sh" />
   </project>
